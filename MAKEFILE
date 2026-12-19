@@ -27,15 +27,15 @@ link_flags_debug = debug all
 link_flags_release = debug all
 link_flags = $(link_flags_$(target_config))
 
-asm_flags_debug = /zi
-asm_flags_release = /zi
-asm_flags = /m /ml $(asm_flags_$(target_config))
+asm_flags_debug = /d2
+asm_flags_release = /d2
+asm_flags = $(asm_flags_$(target_config))
 
 .c.obj: .AUTODEPEND
 	wcc386 $[. /zq $(cc_flags)
 
 .asm.obj: .AUTODEPEND
-	tasm $[. /t $(asm_flags)
+	wasm $[. /zq $(asm_flags)
 
 $(target_name).lbc: $(object_files)
 	%create $^@
